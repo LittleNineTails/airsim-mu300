@@ -14,7 +14,7 @@ The recipe was developed and tested on a U30 Air with AirSIM R29 and R30:
 | AirSIM | `0.1.0-r29`, `0.1.0-r30` |
 | Audio modules | 25 modules built from the pinned mainline audio tree (see `build.sh`) |
 | DSP memory | 9 MiB reserved early at `0xaf700000`; `audio_reserve` `missing=0` |
-| Evidence | kernel boot + DSP reservation, sound card and voice PCM endpoints, AirSIM `audio_available: true`; real-device two-way call confirmed by the device owner on the earlier 6.18.60 recipe and audio stack startup confirmed on 6.18.67 |
+| Evidence | kernel boot + DSP reservation, sound card and voice PCM endpoints, AirSIM `audio_available: true`; the device owner confirmed two-way calls on the 6.18.67 + AirSIM R30 stack on 2026-12-16 (and on the earlier 6.18.60 recipe) |
 
 ## Why it is here
 
@@ -58,8 +58,8 @@ The external project's CI artifacts are `u30air-6.18.67-audio-candidate` and
 - Only 6.18.67 is covered; 7.3 and other 6.18 patch levels are not claimed.
 - The recipe changes the installed AirSIM preflight and relies on a staged trial module directory. It is not a
   replacement for the signed 5.4 audio bundle or a release-quality 6.18 package.
-- Real two-way call acceptance for the 6.18.67 audio stack is still worth repeating after the latest module
-  rebuild; `audio_available` and call setup are not a substitute for hearing both directions.
+- Long-duration calls and SMS were not revalidated in this round; `audio_available` and call setup are not a
+  substitute for hearing both directions.
 - The kernel Image and audio modules are not distributed in this repository. Building them uses the pinned
   upstream sources and the scripts here.
 
